@@ -1,0 +1,26 @@
+# Виртуальные окружения
+venv/
+.venv/
+
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# SQLite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Служебные данные vkbottle
+.vkbottle/
+
+# ОС и IDE
+.DS_Store
+.idea/
