@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    container_name: vk-ai-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Путь к SQLite внутри тома
+      DB_PATH: /data/bot.db
+    volumes:
+      - bot-data:/data
+
+volumes:
+  bot-data:

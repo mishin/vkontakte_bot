@@ -22,7 +22,8 @@ AI_BASE_URL = os.getenv("AI_BASE_URL", "https://api.openai.com/v1")
 AI_MODEL = os.getenv("AI_MODEL", "gpt-4o-mini")
 AI_SYSTEM_PROMPT = os.getenv(
     "AI_SYSTEM_PROMPT",
-    "Ты — дружелюбный и полезный бот в чате ВКонтакте. Отвечай на языке собеседника, кратко и по делу.",
+    "Ты — дружелюбный и полезный бот в чате ВКонтакте. "
+    "Отвечай на языке собеседника, кратко и по делу.",
 )
 
 # --- Хранилище (SQLite) ---

@@ -3,6 +3,8 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![vkbottle](https://img.shields.io/badge/vkbottle-4.x-0077FF)](https://vkbottle.readthedocs.io/)
 [![AI](https://img.shields.io/badge/AI-OpenAI--compatible-412991)](https://platform.openai.com/docs/api-reference)
+[![CI](https://github.com/mishin/vkontakte_bot/actions/workflows/ci.yml/badge.svg)](https://github.com/mishin/vkontakte_bot/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Бот для сообщества ВКонтакте на **LongPoll API**: приветствует новых участников беседы, отвечает на сообщения с помощью AI, умеет узнавать **текущую погоду** и хранит историю диалогов в **SQLite**.
 
@@ -15,6 +17,18 @@
 - 🧹 Команда `/reset` для очистки истории.
 - 🔐 Секреты только в `.env`, который не попадает в репозиторий.
 - ⚙️ Любой OpenAI-совместимый API (OpenAI, DeepSeek, локальные модели и т.п.).
+
+## Пример диалога
+
+```text
+Вы: Привет! Какая сейчас погода в Москве?
+Бот: В Москве сейчас небольшой снег, −3.6 °C (ощущается как −6.6 °C), ветер 0.5 м/с.
+
+Вы: А что посоветуешь надеть?
+Бот: Лучше одеться тепло: пуховик, шапка и перчатки будут кстати.
+```
+
+Бот помнит контекст в рамках диалога, поэтому уточняющие вопросы работают.
 
 ## Быстрый старт
 
@@ -64,6 +78,30 @@ venv/bin/python bot.py
 ```
 
 При первом запуске рядом появится файл `bot.db` с историей диалогов.
+
+## Запуск в Docker
+
+В репозитории есть `Dockerfile` и `docker-compose.yml`. Секреты передаются в контейнер через `env_file`, а история хранится в именованном томе `bot-data`.
+
+```bash
+cp .env.example .env   # заполните токены
+docker compose up -d --build
+```
+
+Логи и остановка:
+
+```bash
+docker compose logs -f
+docker compose down
+```
+
+Без compose:
+
+```bash
+docker build -t vk-ai-bot .
+docker run -d --name vk-ai-bot --env-file .env \
+  -e DB_PATH=/data/bot.db -v bot-data:/data vk-ai-bot
+```
 
 ## Конфигурация
 
@@ -135,10 +173,27 @@ venv/bin/python bot.py
 │   ├── greeting.py      # приветствие новых участников
 │   └── chat.py          # AI-ответы и /reset
 ├── docs/                # рабочие заметки по документации vkbottle
+├── .github/workflows/   # CI: ruff + компиляция
+├── Dockerfile
+├── docker-compose.yml
+├── pyproject.toml       # настройки ruff
 ├── requirements.txt
 ├── .env.example
+├── LICENSE
 └── README.md
 ```
+
+## Разработка
+
+Проверка кода линтером и компиляция:
+
+```bash
+venv/bin/pip install ruff
+venv/bin/ruff check .
+venv/bin/python -m compileall -q bot.py config.py db.py weather.py ai.py handlers
+```
+
+Эти же команды выполняются в GitHub Actions при пуше и pull request.
 
 ## Безопасность
 
@@ -160,4 +215,4 @@ venv/bin/python bot.py
 
 ## Лицензия
 
-Проект распространяется без явно указанной лицензии. Добавьте `LICENSE`, если планируете открытое использование и распространение.
+Проект распространяется по лицензии [MIT](LICENSE).

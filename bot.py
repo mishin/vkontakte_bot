@@ -1,11 +1,11 @@
 """Точка входа бота: LongPoll API."""
 
+from loguru import logger
 from vkbottle import Bot
 
 from config import api, labeler, state_dispenser
 from db import db
 from handlers import labelers
-from loguru import logger
 
 for custom_labeler in labelers:
     labeler.load(custom_labeler)

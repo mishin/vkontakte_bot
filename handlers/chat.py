@@ -10,9 +10,8 @@
 """
 
 import re
+
 from loguru import logger
-
-
 from vkbottle.bot import BotLabeler, Message
 
 from ai import ask_ai
